@@ -1,6 +1,6 @@
 
 
-### Below is the link to the postman script. Copy and import into postman
+## Below is the link to the postman script. Copy and import into postman
 
 The script used the airtel-ug-savings plan. It is currently configured to planet pandora
 
