@@ -49,17 +49,120 @@ SELECT
 FROM
     mobile_members mm
         JOIN savings_plans sp ON mm.id = sp.mobile_member_id
-        JOIN savings_product_configurations spc ON spc.product_code = sp.product_code AND spc.provider_code = sp.provider_code
-        JOIN savings_plan_fees spf ON spf.product_code = sp.product_code AND spf.provider_code = sp.provider_code AND spf.cycle = sp.cycle
+        JOIN savings_product_configurations spc ON spc.product_code = sp.product_code 
+            AND spc.provider_code = sp.provider_code
+        JOIN savings_plan_fees spf ON spf.product_code = sp.product_code 
+            AND spf.provider_code = sp.provider_code 
+            AND spf.cycle = sp.cycle
+        JOIN accounting_accounts ac ON ac.accounting_entity_id = sp.id
+WHERE
+    msisdn = PLACE_VALUE_HERE
+```
+
+```sql
+# SQL TO FIND STATEMENT DETAIL
+SELECT 
+    sp.status,
+    att.transaction_type,
+    amount,
+    sp.cycle,
+    att.accounting_transaction_entity_id,
+    att.agent,
+    att.created_at,
+    att.description,
+    att.id,
+    att.manual
+FROM
+    mobile_members mm
+        JOIN
+    savings_plans sp ON mm.id = sp.mobile_member_id
+        JOIN
+    accounting_transactions att ON att.accounting_transaction_entity_id = sp.id
+        JOIN
+    accounting_accounts ac ON ac.accounting_entity_id = sp.id
+        JOIN
+    accounting_entries ae ON ae.accounting_transaction_id = att.id
+        AND ae.accounting_account_id = ac.id
+WHERE
+    msisdn = PLACE_VALUE_HERE
+```
+
+```sql
+# SQL TO FIND LOOK AT THE PRODUCT REGISTRATION
+SELECT 
+    *
+FROM
+    mobile_members mm
+        JOIN product_registrations pr ON mm.id = pr.mobile_member_id
+WHERE
+    msisdn = PLACE_VALUE_HERE
+```
+
+```sql
+# SQL TO FIND LOOK AT THE SAVING PLAN
+SELECT 
+    sp.*
+FROM
+    mobile_members mm
+        JOIN savings_plans sp ON mm.id = sp.mobile_member_id
+WHERE
+    msisdn = PLACE_VALUE_HERE
+```
+
+```sql
+# SQL TO FIND LOOK AT THE ACCOUNTING TRANSACTIONS
+SELECT 
+    att.*
+FROM
+    mobile_members mm
+        JOIN savings_plans sp ON mm.id = sp.mobile_member_id
+        JOIN accounting_transactions att ON att.accounting_transaction_entity_id = sp.id
+WHERE
+    msisdn = PLACE_VALUE_HERE
+```
+
+```sql
+# SQL TO FIND LOOK AT THE ACCOUNTING ACCOUNTS
+SELECT 
+    ac.*
+FROM
+    mobile_members mm
+        JOIN savings_plans sp ON mm.id = sp.mobile_member_id
         JOIN accounting_accounts ac ON ac.accounting_entity_id = sp.id
 WHERE
     msisdn = PLACE_VALUE_HERE
 ```
 
 
+```sql
+# SQL TO FIND LOOK AT THE ACCOUNTING ENTRIES
+SELECT 
+    ae.*
+FROM
+    mobile_members mm
+        JOIN savings_plans sp ON mm.id = sp.mobile_member_id
+        JOIN accounting_transactions att ON att.accounting_transaction_entity_id = sp.id
+        JOIN accounting_entries ae ON ae.accounting_transaction_id = att.id
+WHERE
+    msisdn = PLACE_VALUE_HERE
+```
 
-### API Calls
+
+```sql
+# SQL TO FIND LOOK AT THE ENTITY ACTIONS
+SELECT 
+    ea.*
+FROM
+    mobile_members mm
+        JOIN savings_plans sp ON mm.id = sp.mobile_member_id
+        JOIN entity_actions ea ON ea.entity_id = sp.id
+WHERE
+    msisdn = PLACE_VALUE_HERE
+```
 ***
+# API Calls
+
+
 ####Create Product Registration 
 POST
 <br/>
