@@ -1,10 +1,9 @@
 
 
-## Below is the link to the postman script. Copy and import into postman
+## Postman script. 
 
-The script used the airtel-ug-savings plan. It is currently configured to planet pandora
-
-[Postman Script](https://github.com/africanfinancebusiness/console/wiki/Postman-script-for-Savings-Plan)
+[Postman Script](https://github.com/africanfinancebusiness/console/wiki/Postman-script-for-Savings-Plan) >
+Copy the script into postman. It uses the >airtel-ug-savings> plan and is currently configured to pandora (planet)
 
 ### API Calls
 
