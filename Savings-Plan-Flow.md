@@ -1,14 +1,65 @@
-
-
-## Postman script. 
-
-[Postman Script](https://github.com/africanfinancebusiness/console/wiki/Postman-script-for-Savings-Plan) >
-Copy the script into postman. It uses the > airtel-ug-savings `` plan and is currently configured to pandora (planet)
-
-### API Calls
+#Overview
+1. Scripts and resources
+    * Postman
+    * SQL scripts (savings related)
+2. API calls
+    * Product registration
+    * Savings plan: Creation
+    * Savings plan: Deposit
+    * Savings plan: Withdrawal
+    * Savings plan: Closure
+    * Customer product status
+    * Statement
+    * Callback (Mocking HERMES PESA)
 
 ***
 
+# Scripts and resources
+### Postman
+* Copy the following [SCRIPT](https://github.com/africanfinancebusiness/console/wiki/Postman-script-for-Savings-Plan) 
+ into postman. 
+* The script by default uses the `
+***
+airtel-ug-savings` plan and is currently configured to the `pandora planet`.
+
+### SQL scripts
+```sql
+# SQL RO FIND THE MOST RECENT EXTERNAL_REQUESTS
+SELECT 
+    *
+FROM
+    external_requests
+WHERE
+    id IN (SELECT MAX(id) FROM external_requests)
+```
+
+```sql
+# SQL TO FIND CUSTOMER PRODUCT STATUS DETAIL
+SELECT 
+    spc.deposit_limit,
+    spc.minimum_deposit,
+    spc.minimum_withdrawal,
+    spf.action,
+    spf.action_fee,
+    spf.fee_in_cents,
+    spc.initial_deposit_amounts,
+    spc.bonus_payout_day_of_month,
+    sp.saving_reason,
+    ac.balance
+FROM
+    mobile_members mm
+        JOIN savings_plans sp ON mm.id = sp.mobile_member_id
+        JOIN savings_product_configurations spc ON spc.product_code = sp.product_code AND spc.provider_code = sp.provider_code
+        JOIN savings_plan_fees spf ON spf.product_code = sp.product_code AND spf.provider_code = sp.provider_code AND spf.cycle = sp.cycle
+        JOIN accounting_accounts ac ON ac.accounting_entity_id = sp.id
+WHERE
+    msisdn = PLACE_VALUE_HERE
+```
+
+
+
+### API Calls
+***
 ####Create Product Registration 
 POST
 <br/>
@@ -261,3 +312,10 @@ join savings_plans sp on mm.id = sp.mobile_member_id
 join entity_actions ea on ea.entity_id = sp.id
 <br/>
 where msisdn = PLACE_VALUE_HERE
+***
+
+***
+
+***
+
+***
