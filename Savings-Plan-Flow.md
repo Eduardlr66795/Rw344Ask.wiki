@@ -18,9 +18,7 @@
 ### Postman
 * Copy the following [SCRIPT](https://github.com/africanfinancebusiness/console/wiki/Postman-script-for-Savings-Plan) 
  into postman. 
-* The script by default uses the `
-***
-airtel-ug-savings` plan and is currently configured to the `pandora planet`.
+* The script by default uses the `airtel-ug-savings` plan and is currently configured to the `pandora planet`.
 
 ### SQL scripts
 ```sql
@@ -160,265 +158,190 @@ WHERE
     msisdn = PLACE_VALUE_HERE
 ```
 ***
+
 # API Calls
 
 
-####Create Product Registration 
+#### 1. PRODUCT REGISTRATION
 POST
 <br/>
 `URL = ../api/customers/msisdn:MSISDN/products/PRODUCT_CODE/registration`
 <br/>
-#####Input Params
-MSISDN: MSISDN you want to create
-<br/>
-PRODUCT_CODE: Product code linked to product. In the postman example it is airtel-ug-savings
-<br/>
-LANGUAGE: Example "en"
-#####Input Body
-`{
- "customer": {
- "language": LANGUAGE,
- "msisdn": MSISDN
- }
-}`
+#####INPUT PARAMATERS
+* MSISDN: <br/>
+  Desired MSISDN to be created / included in the request.
+
+* PRODUCT_CODE: <br/>
+    Product code linked to product. In the postman example it is airtel-ug-savings
+
+* LANGUAGE: <br/>
+    Language used in the particular country (example: "en")
+
+#####INPUT BODY
+```json
+{
+    "customer": {
+        "language": LANGUAGE,
+        "msisdn": MSISDN
+    }
+}
+```
 
 ***
 
-####Create Savings Plan
+#### 2. SAVINGS PLAN: CREATION
 POST
 <br/>
 `URL = ../api/customers/msisdn:MSISDN/products/PRODUCT_CODE/plan`
 <br/>
-#####Input Params
-MSISDN: MSISDN you want to use
-<br/>
-PRODUCT_CODE: Product code linked to product. In the postman example it is airtel-ug-savings
-<br/>
-AMOUNT: Deposit Amount in cents
-<br/>
-REASON: Savings Reason
-#####Input Body
-`{
- "deposit_amount_in_cents": AMOUNT,
- "saving_reason": REASON
-}`
+#####INPUT PARAMATERS
+* MSISDN: <br/>
+    Desired MSISDN to be used (must exist)
+
+* PRODUCT_CODE: <br/>
+    Product code linked to product. In the postman example it is `airtel-ug-savings`
+
+* AMOUNT: <br/>
+    Deposit amount in cents
+
+* REASON: <br/>
+    Savings Reason
+
+#####INPUT BODY
+```json
+{
+    "deposit_amount_in_cents": AMOUNT,
+    "saving_reason": REASON
+}
+```
 
 ***
 
-####Deposit into Savings Plan 
+#### 3. SAVINGS PLAN: DEPOSIT
 POST
 <br/>
 `URL = ../api/customers/msisdn:MSISDN/products/PRODUCT_CODE/plan/deposit`
 <br/>
-#####Input Params
-MSISDN: MSISDN you want to use
-<br/>
-PRODUCT_CODE: Product code linked to product. In the postman example it is airtel-ug-savings
-<br/>
-AMOUNT: Deposit Amount in cents
-#####Input Body
-`{
- "deposit_amount_in_cents": AMOUNT
-}`
+#####INPUT PARAMATERS
+* MSISDN: <br/>
+    MSISDN you want to use
+
+* PRODUCT_CODE: <br/>
+    Product code linked to product. In the postman example it is airtel-ug-savings
+
+* AMOUNT: <br/>
+    Deposit Amount in cents
+
+#####INPUT BODY
+```json
+{
+    "deposit_amount_in_cents": AMOUNT
+}
+````
 
 ***
 
-####Withdrawal from Savings Plan 
+#### 4. SAVINGS PLAN: WITHDRAWAL
 POST
 <br/>
 `URL = ../api/customers/msisdn:MSISDN/products/PRODUCT_CODE:/plan/withdraw`
 <br/>
-#####Input Params
-MSISDN: MSISDN you want to use
-<br/>
-PRODUCT_CODE: Product code linked to product. In the postman example it is airtel-ug-savings
-<br/>
-AMOUNT: Withdrawal Amount in cents
-#####Input Body
-`{
- "withdraw_amount_in_cents": AMOUNT
-}`
+#####INPUT PARAMATERS
+* MSISDN:<br/>
+    MSISDN you want to use
+
+* PRODUCT_CODE: <br/>
+    Product code linked to product. In the postman example it is airtel-ug-savings
+
+* AMOUNT: <br/>
+    Withdrawal amount in cents
+
+#####INPUT BODY
+```json
+{
+    "withdraw_amount_in_cents": AMOUNT
+}
+```
 
 ***
 
-####Closure of Savings Plan 
+#### 5. SAVINGS PLAN: CLOSURE
 POST
 <br/>
 `URL = ../api/customers/msisdn:MSISDN/products/airtel-ug-savings/plan/closure`
 <br/>
-#####Input Params
-MSISDN: MSISDN you want to use
-<br/>
-PRODUCT_CODE: Product code linked to product. In the postman example it is airtel-ug-savings
-<br/>
-AMOUNT: Withdrawal Amount in cents
+
+#####INPUT PARAMATERS
+* MSISDN: <br/>
+    MSISDN you want to use
+
+* PRODUCT_CODE: <br/>
+    Product code linked to product. In the postman example it is airtel-ug-savings
+
+* AMOUNT: <br/>
+    Withdrawal amount in cents
 
 ***
 
-####Customer Product Status
+#### 6. CUSTOMER PRODUCT STATUS
 GET
 <br/>
 `URL = ../api/customers/msisdn:MSISDN/products/PRODUCT_CODE`
 <br/>
-#####Input Params
-MSISDN: MSISDN you want to use
-<br/>
-PRODUCT_CODE: Product code linked to product. In the postman example it is airtel-ug-savings
+#####INPUT PARAMATERS
+* MSISDN: <br/>
+    MSISDN you want to use
+
+* PRODUCT_CODE: <br/>
+    Product code linked to product. In the postman example it is airtel-ug-savings
 
 ***
 
-####Statement
+#### 7. STATEMENT
 GET
 <br/>
 `URL = ../api/customers/msisdn:MSISDN/products/PRODUCT_CODE/plan/statement`
 <br/>
-#####Input Params
-MSISDN: MSISDN you want to use
-<br/>
-PRODUCT_CODE: Product code linked to product. In the postman example it is airtel-ug-savings
+##### INPUT PARAMATERS
+* MSISDN: <br/>
+    MSISDN you want to use
+
+* PRODUCT_CODE: <br/>
+    Product code linked to product. In the postman example it is `airtel-ug-savings`
 
 ***
 
-####Callback (When HERMES PESA calls need to be mocked)
+#### 8. CALLBACK (MOCKING HERMES PESA)
 POST
 <br/>
 `URL = ../api/external_requests/REQUEST_ID/callback`
 <br/>
-#####Input Params
-STATUS: Wezatele status, Example "succeeded"
-<br/>
-MNO_STATUS: Example "200"
-<br/>
-MNO_MESSAGE: Example "Success"
-<br/>
-REQUEST_ID: Request id from the external_request table linked to the create savings plan request
-<br/>
-AMOUNT: Optional, depending on the action
-#####Input Body
-`{
- "wezatele_status": STATUS,
- "mno_status": MNO_STATUS:,
- "mno_message": MNO_MESSAGE,
- "request_id": REQUEST_ID,
- "amount": AMOUNT
-}`
 
-***
+##### INPUT PARAMATERS
+* STATUS: <br/>
+    Wezatele status, Example "succeeded"
 
-####SQL to find the most recent external_requests
-select *
-from external_requests
-<br/>
-where id in (
-select max(id)
-from external_requests)`
+* MNO_STATUS: <br/>
+    Example "200"
 
-***
+* MNO_MESSAGE: <br/>
+    Example "Success"
 
-####SQL to find customer product status detail
-select spc.deposit_limit,spc.minimum_deposit, spc.minimum_withdrawal,spf.action action_fee ,spf.fee_in_cents,spc.initial_deposit_amounts, spc.bonus_payout_day_of_month,sp.saving_reason, ac.balance
-<br/>
-from mobile_members mm  
-join savings_plans sp on mm.id = sp.mobile_member_id
-<br/>join savings_product_configurations spc on spc.product_code = sp.product_code and spc.provider_code = sp.provider_code
-<br/>
-join savings_plan_fees spf on spf.product_code = sp.product_code and spf.provider_code = sp.provider_code and spf.cycle = sp.cycle 
-<br/>
-join accounting_accounts ac on ac.accounting_entity_id= sp.id
-<br/>
-where msisdn = PLACE_VALUE_HERE
+* REQUEST_ID: <br/>
+    Request id from the external_request table linked to the create savings plan request
 
-***
+* AMOUNT: <br/>
+    Optional, depending on the action
 
-####SQL to find statement detail
-select sp.status,att.transaction_type,amount,sp.cycle, att.accounting_transaction_entity_id, att.agent, att.created_at, att.description,att.id,att.manual
-<br/>
-from mobile_members mm  
-join savings_plans sp on mm.id = sp.mobile_member_id
-<br/>
-join accounting_transactions att on att.accounting_transaction_entity_id = sp.id
-<br/>
-join accounting_accounts ac on ac.accounting_entity_id= sp.id
-<br/>
-join accounting_entries ae on ae.accounting_transaction_id = att.id and ae.accounting_account_id = ac.id
-<br/>
-where msisdn = PLACE_VALUE_HERE
-
-***
-
-####SQL to find look at the product registration
-select *
-<br/>
-from mobile_members mm 
-<br/>
-join product_registrations pr on mm.id = pr.mobile_member_id
-<br/>
-where msisdn = PLACE_VALUE_HERE
-
-***
-
-####SQL to find look at the saving plan
-select sp.*
-<br/>
-from mobile_members mm
-<br/>
-join savings_plans sp on mm.id = sp.mobile_member_id
-<br/>
-where msisdn = PLACE_VALUE_HERE
-
-***
-
-####SQL to find look at the accounting transactions
-select att.*
-<br/>
-from mobile_members mm  
-join savings_plans sp on mm.id = sp.mobile_member_id
-<br/>
-join accounting_transactions att on att.accounting_transaction_entity_id = sp.id
-<br/>
-where msisdn = PLACE_VALUE_HERE
-
-***
-
-####SQL to find look at the accounting accounts
-select ac.*
-<br/>
-from mobile_members mm  
-join savings_plans sp on mm.id = sp.mobile_member_id
-<br/>
-join accounting_accounts ac on ac.accounting_entity_id= sp.id
-<br/>
-where msisdn = PLACE_VALUE_HERE
-
-***
-
-####SQL to find look at the accounting entries
-select ae.*
-<br/>
-from mobile_members mm
-join savings_plans sp on mm.id = sp.mobile_member_id
-<br/>
-join accounting_transactions att on att.accounting_transaction_entity_id = sp.id
-<br/>
-join accounting_entries ae on ae.accounting_transaction_id = att.id
-<br/>
-where msisdn = PLACE_VALUE_HERE
-
-***
-
-####SQL to find look at the entity actions
-select ea.*
-<br/>
-from mobile_members mm  
-join savings_plans sp on mm.id = sp.mobile_member_id
-<br/>
-join entity_actions ea on ea.entity_id = sp.id
-<br/>
-where msisdn = PLACE_VALUE_HERE
-***
-
-***
-
-***
+#####INPUT BODY
+```json
+{
+    "wezatele_status": STATUS,
+    "mno_status": MNO_STATUS:,
+    "mno_message": MNO_MESSAGE,
+    "request_id": REQUEST_ID,
+    "amount": AMOUNT
+}
+```
 
 ***
